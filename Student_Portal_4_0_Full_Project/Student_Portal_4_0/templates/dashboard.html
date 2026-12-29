@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard | Student Portal{% endblock %}{% block content %}
+<div class="topbar"><div><span class="eyebrow">OVERVIEW</span><h1>Welcome, {{current_user.full_name}}</h1><p class="muted">Your college management workspace</p></div><span class="pill">{{current_user.role|title}}</span></div>
+<div class="stats">{% for name,value in stats.items() %}<div class="stat"><span>{{name}}</span><strong>{{value}}</strong></div>{% endfor %}</div>
+<div class="panel"><div class="panelhead"><h2>Quick access</h2><span class="muted">Available modules</span></div><div class="quickgrid">
+{% if current_user.role in ['admin','principal','hod'] %}
+{% for key,label,desc in [('departments','Departments','Create and manage departments'),('faculty','Faculty','Faculty profiles and assignments'),('students','Students','Admissions and student records'),('courses','Courses','Programs and course structure'),('semesters','Semesters','Academic semester setup'),('subjects','Subjects','Subjects and faculty mapping'),('sections','Sections','Class and section setup'),('allocations','Faculty allocation','Assign faculty, subject and section')] %}
+<a class="quick" href="{{url_for('manage_list',key=key)}}"><b>{{label}}</b><small>{{desc}}</small></a>{% endfor %}
+{% endif %}
+{% if current_user.role in ['faculty','admin','hod','principal'] %}<a class="quick" href="{{url_for('attendance')}}"><b>Attendance</b><small>Record daily student attendance</small></a>{% endif %}
+{% if current_user.role=='student' %}<a class="quick" href="{{url_for('my_attendance')}}"><b>My attendance</b><small>View your attendance record</small></a>{% endif %}
+{% if current_user.role=='admin' %}<a class="quick" href="{{url_for('users')}}"><b>User accounts</b><small>Create and activate portal users</small></a>{% endif %}
+</div></div>
+<div class="panel"><h2>Latest announcements</h2>{% for n in notices %}<div class="notice"><b>{{n.title}}</b><p>{{n.message}}</p><small>{{n.audience}} · {{n.created_at[:10]}}</small></div>{% else %}<p class="muted">No announcements published yet. Add one from Notices.</p>{% endfor %}</div>
+{% endblock %}

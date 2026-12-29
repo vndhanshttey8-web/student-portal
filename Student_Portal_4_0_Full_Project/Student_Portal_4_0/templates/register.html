@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<div class="authcard"><h1>Student account request</h1><p class="muted">Accounts require administrator activation and student profile setup.</p>
+<form method="post"><label>Full name</label><input name="full_name" required><label>Email</label><input name="email" type="email" required><label>Password (minimum 8 characters)</label><input name="password" type="password" minlength="8" required><button class="btn full">Submit request</button></form><p class="center"><a href="{{url_for('login')}}">Back to login</a></p></div>{% endblock %}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Student Portal{% endblock %}</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body>
+{% if current_user %}<aside class="sidebar"><div class="brand">🎓 Student Portal</div><div class="userbox">{{current_user.full_name}}<small>{{current_user.role|replace('_',' ')|title}}</small></div>
+<a href="{{url_for('dashboard')}}">Dashboard</a>
+{% if current_user.role in ['admin','principal','hod'] %}
+<div class="navlabel">College & Academics</div>
+{% for key,label in [('departments','Departments'),('faculty','Faculty'),('students','Students'),('courses','Courses'),('academic-years','Academic Years'),('semesters','Semesters'),('sections','Sections'),('subjects','Subjects'),('allocations','Faculty Allocation'),('timetable','Timetable')] %}
+<a href="{{url_for('manage_list',key=key)}}">{{label}}</a>{% endfor %}
+<a href="{{url_for('users')}}">User Accounts</a>
+{% endif %}
+{% if current_user.role in ['faculty','admin','hod','principal'] %}<a href="{{url_for('attendance')}}">Attendance</a>{% endif %}
+{% if current_user.role=='student' %}<a href="{{url_for('my_attendance')}}">My Attendance</a>{% endif %}
+{% for key,label in [('assignments','Assignments'),('exams','Examinations'),('fees','Fees'),('books','Library Books'),('placements','Placements'),('notices','Notices')] %}
+{% if current_user.role in ['admin','principal','hod','faculty','exam_officer','accountant','librarian','placement_officer'] %}<a href="{{url_for('manage_list',key=key)}}">{{label}}</a>{% endif %}{% endfor %}
+<a href="{{url_for('logout')}}" class="logout">Sign out</a></aside>{% endif %}
+<main class="{% if current_user %}main{% else %}authmain{% endif %}">
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main></body></html>

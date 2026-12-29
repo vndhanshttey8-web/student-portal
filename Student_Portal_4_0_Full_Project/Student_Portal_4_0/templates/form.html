@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{'Edit' if obj else 'Add'}} {{title}} | Student Portal{% endblock %}{% block content %}
+<div class="topbar"><div><span class="eyebrow">RECORD MANAGEMENT</span><h1>{{'Edit' if obj else 'Add'}} {{title}}</h1><p class="muted">Enter the details and save the record.</p></div><a class="outlinebtn" href="{{url_for('manage_list',key=key)}}">← Back</a></div>
+<div class="panel formpanel"><form method="post" class="formgrid">{% for f in fields %}<div class="field"><label>{{labels.get(f,f)|title}}</label>
+{% if f in ['description','syllabus','message','eligibility'] %}<textarea name="{{f}}" rows="3">{{obj|attr(f) if obj else ''}}</textarea>
+{% elif f in ['status','audience','subject_type','exam_type','fee_type','degree_type'] %}<input name="{{f}}" value="{{obj|attr(f) if obj else ''}}" placeholder="Enter {{labels.get(f,f)|lower}}">
+{% elif f.endswith('_id') or f in ['duration_years','total_semesters','credits','capacity','total_copies','available_copies','max_marks'] %}<input name="{{f}}" type="number" min="0" value="{{obj|attr(f) if obj and obj|attr(f) is not none else ''}}" placeholder="Related record ID / number">
+{% elif f in ['amount','paid_amount'] %}<input name="{{f}}" type="number" step="0.01" min="0" value="{{obj|attr(f) if obj else ''}}">
+{% elif f in ['start_date','end_date','joining_date','due_date','exam_date','application_deadline','issue_date','return_date'] %}<input name="{{f}}" value="{{obj|attr(f) if obj else ''}}" placeholder="YYYY-MM-DD">
+{% else %}<input name="{{f}}" value="{{obj|attr(f) if obj and obj|attr(f) is not none else ''}}" {% if f in ['code','name','title','faculty_code','student_code','company'] %}required{% endif %}>{% endif %}</div>{% endfor %}
+<div class="formactions"><button class="btn">Save record</button><a class="outlinebtn" href="{{url_for('manage_list',key=key)}}">Cancel</a></div></form>
+<p class="muted note">For linked fields such as Department ID, Course ID, Semester ID, Faculty ID and Student ID, first create the related record and then enter its numeric ID. IDs are shown in each management list.</p></div>{% endblock %}

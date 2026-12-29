@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Sign in | Student Portal{% endblock %}{% block content %}
+<div class="authcard"><div class="logo">🎓</div><h1>Student Portal</h1><p class="muted">College management, academics and learning</p>
+<form method="post"><label>Email</label><input name="email" type="email" required placeholder="you@college.edu"><label>Password</label><input name="password" type="password" required><button class="btn full">Sign in</button></form>
+<p class="muted center">New student? <a href="{{url_for('register')}}">Request an account</a></p>
+<div class="hint"><b>First-time administrator</b><br>admin@studentportal.local<br>Password: Admin@12345</div></div>{% endblock %}
